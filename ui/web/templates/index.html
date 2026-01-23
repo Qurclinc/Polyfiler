@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+  <h2>Upload files</h2>
+
+  <div class="file-grid">
+
+{% for filetype in filetypes %}
+  <div class="file-block" data-type="{{ filetype }}">
+    <div class="file-title">{{ filetype.capitalize() }}</div>
+    <input type="file" id="file-{{ filetype }}" accept="{{ accept[filetype] }}" />
+    <div class="file-actions">
+      <button class="danger" onclick="removeFile('{{ filetype }}')">Remove</button>
+    </div>
+
+    <div class="file-status" id="status-{{ filetype }}">Not set</div>
+  </div>
+{% endfor %}
+
+  </div>
+
+  <div class="merge-block">
+    <button id="merge-btn" disabled onclick="merge()">Generate polyfile</button>
+  </div>
+</div>
+
+<!-- TODO: Loader (will be later) -->
+<div id="loader-overlay" class="loader-overlay">
+  <div class="loader-container">
+    <div class="loader-card">
+      <h3 class="loader-title">Merging your files...</h3>
+      <div class="loader-progress">
+        <div class="loader-bar">
+          <div class="loader-fill"></div>
+        </div>
+        <div class="loader-text">Processing components</div>
+      </div>
+      <!-- <div class="loader-status" id="loader-status">Preparing merge...</div> -->
+    </div>
+  </div>
+</div>
+
+<script src="{{url_for('static', filename='js/jquery-3.6.0.min.js')}}"></script>
+<script src="{{url_for('static', filename='js/main.js')}}"></script>
+
+{% endblock %}

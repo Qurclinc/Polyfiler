@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card error-card">
+  <div class="error-header">
+    <div class="error-code" style="background: {{ gradient }};">
+      {{ code }}
+    </div>
+    <h2>{{ title }}</h2>
+  </div>
+  
+  <div class="error-message">
+    <p>{{ message }}</p>
+    
+    {% if details %}
+    <div class="error-details">
+      <pre>{{ details }}</pre>
+    </div>
+    {% endif %}
+  </div>
+  
+  <div class="error-actions">
+    <button onclick="history.back()" class="secondary">
+      ← Go Back
+    </button>
+    <button onclick="location.href='/'">
+      Home
+    </button>
+  </div>
+  
+  <div class="error-graphic">
+    <div class="glitch-container">
+      <div class="glitch" style="--hue: {{ hue }};"></div>
+      <div class="glitch" style="--hue: {{ hue }}; animation-delay: 0.5s;"></div>
+      <div class="glitch" style="--hue: {{ hue }}; animation-delay: 1s;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

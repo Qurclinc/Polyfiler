@@ -1,0 +1,9 @@
+blinker
+click
+filetype
+Flask
+itsdangerous
+Jinja2
+MarkupSafe
+pillow
+Werkzeug

@@ -1,0 +1,10 @@
+.venv
+__pycache__/
+*.py[oc]
+
+tmp/*
+legacy/
+base.js
+test.py
+files/input/input_*
+polyfile[0-9]*
