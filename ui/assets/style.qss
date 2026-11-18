@@ -1,0 +1,70 @@
+QMainWindow {
+    background: #1a1b26;
+    color: #c0caf5;
+}
+
+#title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #bb9af7;
+}
+
+#card {
+    background: #1f2335;
+    border: 1px solid #292e42;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+#file-block {
+    background: #16161e;
+    border: 1px solid #292e42;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#file-title {
+    font-weight: bold;
+    color: #bb9af7;
+}
+
+#file-status {
+    color: #565f89;
+    font-size: 12px;
+}
+
+QPushButton {
+    background: #bb9af7;
+    border-radius: 6px;
+    padding: 6px;
+    color: #1a1b26;
+}
+
+QPushButton:hover {
+    background: #c0b5ff;
+}
+
+QPushButton#danger {
+    background: #f7768e;
+}
+
+#loader-overlay {
+    background: rgba(0,0,0,180);
+}
+
+#loader-card {
+    background: #1f2335;
+    border: 1px solid #292e42;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+#loader-title {
+    font-size: 16px;
+    color: #7dcfff;
+}
+
+#loader-text {
+    font-size: 12px;
+    color: #bb9af7;
+}

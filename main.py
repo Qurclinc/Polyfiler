@@ -1,8 +1,4 @@
-from ui.web.app import app
-from settings import settings
-
-def main():
-    app.run(settings.HOST, settings.PORT)
+from ui.app import main
 
 if __name__ == "__main__":
     main()

@@ -24,9 +24,9 @@ class Polyfiler:
         
         
     def __init_tmps(self):
-        self.tmp = os.urandom(10).hex()
-        # self.tmp = "e0558d31c53b944457d6"
-        self.output_file = Path(os.path.join(settings.OUTPUT_DIR, f"polyfile{int(os.urandom(3).hex(), 16)}"))
+        # self.tmp = os.urandom(10).hex()
+        self.tmp = "e0558d31c53b944457d6"
+        self.output_file = Path(os.path.join(settings.OUTPUT_DIR, f"polyfile{int(os.urandom(4).hex(), 16)}"))
         
         self.png_file: Path = Path(os.path.join(settings.TMP_PATH, self.tmp + ".png"))
         self.atom_file: Path = Path(os.path.join(settings.TMP_PATH, self.tmp + ".atom"))
@@ -147,6 +147,7 @@ class Polyfiler:
         self.__operate_atom("insert", "skip", self.one_mp4_file, self.two_mp4_file, skip.get("skipBuffer"))
         
         png_offset = self.__define_offset(skip.get("skipHead"), html_string)
+        print(png_offset)
         self.__finish_ftyp(png_offset)
         
         self.__operate_atom("replace", "ftyp", self.two_mp4_file, self.output_file, self.ftyp_buffer)
@@ -157,6 +158,7 @@ class Polyfiler:
         return self.output_file
         
     def cleanup(self, full=False):
+        return
         directory = settings.BASE_DIR if full else settings.TMP_PATH  
         for root, dirs, files in os.walk(directory):
             for file in files:
@@ -166,6 +168,7 @@ class Polyfiler:
             self.configure_file(filetype, "unset")
                     
     def clean_output(self):
+        return
         for root, dirs, files in os.walk(settings.OUTPUT_DIR):
             for file in files:
                 if file != "README.md":
